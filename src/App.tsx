@@ -1,6 +1,6 @@
 import { Col, Row } from 'antd';
 import styles from './App.module.css'
-import { Header, Footer, SideMenu } from './components'
+import { Header, Footer, SideMenu, Carousel } from './components'
 
 function App() {
   return (
@@ -12,7 +12,7 @@ function App() {
             <SideMenu />
           </Col>
           <Col span={18}>
-            <div style={{ background: 'green' }}>走马灯</div>
+            <Carousel/>
           </Col>
         </Row>
       </div>
