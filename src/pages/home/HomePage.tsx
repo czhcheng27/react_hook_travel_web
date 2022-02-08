@@ -15,7 +15,7 @@ import sideImage2 from '../../assets/images/../../assets/images/sider_2019_02-04
 import sideImage3 from '../../assets/images/sider_2019_02-04-2.png';
 import styles from './HomePage.module.css'
 
-export default class HomePage extends Component {
+export class HomePage extends Component {
     render() {
         return (
             <div>
