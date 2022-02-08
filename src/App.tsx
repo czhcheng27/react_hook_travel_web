@@ -1,6 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import styles from './App.module.css'
-import { HomePage } from "./pages";
+import { DetaiPage, HomePage, RegisterPage, SignInPage } from "./pages";
 
 
 function App() {
@@ -9,7 +9,9 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path='/' element={<HomePage/>} />
-          <Route path='/signin' element={<h1>sign in</h1>} />
+          <Route path='/signin' element={<SignInPage/>} />
+          <Route path='/register' element={<RegisterPage/>} />
+          <Route path='/detail/:touristRouteId' element={<DetaiPage />} />
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>
       </BrowserRouter>
