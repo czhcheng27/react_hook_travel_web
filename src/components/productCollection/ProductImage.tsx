@@ -1,6 +1,7 @@
 import React from "react";
 import { Image, Typography } from "antd";
 import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 interface PropsType {
     id: string | number;
@@ -15,7 +16,7 @@ export const ProductImage: React.FC<PropsType> = ({id, size, imageSrc, price, ti
   let navigate = useNavigate()
 
     return (
-      <div onClick={() => navigate(`/detail/${id}`)}>
+      <Link to={`/detail/${id}`}>
         {size == "large" ? (
           <Image src={imageSrc} height={285} width={460} />
         ) : (
@@ -29,6 +30,6 @@ export const ProductImage: React.FC<PropsType> = ({id, size, imageSrc, price, ti
             ¥ {price} 起
           </Typography.Text>
         </div>
-      </div>
+      </Link>
     );
 }

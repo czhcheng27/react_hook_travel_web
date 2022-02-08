@@ -4,8 +4,15 @@ import { Layout, Typography, Input, Menu, Dropdown, Button } from 'antd'
 import styles from './Header.module.css'
 import logo from '../../assets/logo.svg'
 import { GlobalOutlined } from "@ant-design/icons";
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 export const Header: React.FC = () => {
+
+    const navigate = useNavigate()
+    // const params = useParams()
+    // const location = useLocation()
+
     return (
         <div className={styles['app-header']}>
             
@@ -24,14 +31,17 @@ export const Header: React.FC = () => {
                     语言
                 </Dropdown.Button>
                 <Button.Group className={styles["button-group"]}>
-                    <Button>注册</Button>
-                    <Button>登陆</Button>
+                    <Button onClick={() => navigate('/register')} >注册</Button>
+                    <Button onClick={() => navigate('/signin')} >登陆</Button>
                 </Button.Group>
             </div>
 
             <Layout.Header className={styles['main-header']}>
+                <Link to={'/'}>
                 <img src={logo} alt='logo' className={styles['App-logo']} />
                 <Typography.Title level={3} className={styles.title} >React旅游网</Typography.Title>
+                </Link>
+                
                 <Input.Search className={styles['search-input']} placeholder='请输入旅游目的地，主题或关键字' />
             </Layout.Header>
 
