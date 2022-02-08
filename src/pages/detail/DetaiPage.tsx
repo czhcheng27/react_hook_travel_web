@@ -5,9 +5,9 @@ import { useLocation, useParams } from "react-router-dom";
 export const DetaiPage: React.FC = () => {
     let location = useLocation()
     let params = useParams()
-    console.log(location);
-    console.log(params);
+    // console.log(location);
+    // console.log(params);
     return (
-        <h1>travel</h1>
+        <h1>travel, {params.touristRouteId}</h1>
     )
 }
