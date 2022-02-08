@@ -1,0 +1,13 @@
+.content {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: white;
+  }
+.company-row {
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.company-img {
+    width: 85%;
+}
