@@ -1,22 +1,77 @@
 import React, { Component } from 'react'
-import { Col, Row, Typography } from 'antd';
-import { 
-    Header, 
-    Footer, 
-    SideMenu, 
-    Carousel, 
-    ProductCollection, 
+import { Col, Row, Typography, Spin } from 'antd';
+import {
+    Header,
+    Footer,
+    SideMenu,
+    Carousel,
+    ProductCollection,
     BusinessPartners,
- } from '../../components'
+} from '../../components'
 
-import { productList1, productList2, productList3 } from './mockups';
 import sideImage from '../../assets/images/sider_2019_12-09.png';
 import sideImage2 from '../../assets/images/../../assets/images/sider_2019_02-04.png';
 import sideImage3 from '../../assets/images/sider_2019_02-04-2.png';
 import styles from './HomePage.module.css'
+import axios from 'axios';
 
-export class HomePage extends Component {
+interface State {
+    loading: boolean;
+    error: string | null;
+    productList: any[];
+}
+
+export class HomePage extends React.Component<any, State> {
+
+    constructor(props) {
+        super(props);
+        this.state = {
+            loading: true,
+            error: null,
+            productList: [],
+        };
+    }
+
+    async componentDidMount() {
+        try {
+            const { data } = await axios.get('http://123.56.149.216:8080/api/productCollections')
+
+        this.setState({ 
+            loading: false,
+            error: null,
+            productList: data
+         })
+        } catch (error: any) {
+            this.setState({
+                error: error.message,
+                loading: false
+            })
+        }  
+    }
+    
     render() {
+
+        const { productList, loading, error } = this.state;
+
+        if (loading) {
+            return (
+              <Spin
+                size="large"
+                style={{
+                  marginTop: 200,
+                  marginBottom: 200,
+                  marginLeft: "auto",
+                  marginRight: "auto",
+                  width: "100%",
+                  height: '100%'
+                }}
+              />
+            );
+          }
+
+        if(error){
+            return <div>网站出错：{error}</div>
+        }
         return (
             <div>
                 <Header />
@@ -36,7 +91,7 @@ export class HomePage extends Component {
                             </Typography.Title>
                         }
                         sideImage={sideImage}
-                        products={productList1}
+                        products={productList[0].touristRoutes}
                     />
                     <ProductCollection
                         title={
@@ -45,7 +100,7 @@ export class HomePage extends Component {
                             </Typography.Title>
                         }
                         sideImage={sideImage2}
-                        products={productList2}
+                        products={productList[1].touristRoutes}
                     />
                     <ProductCollection
                         title={
@@ -54,7 +109,7 @@ export class HomePage extends Component {
                             </Typography.Title>
                         }
                         sideImage={sideImage3}
-                        products={productList3}
+                        products={productList[2].touristRoutes}
                     />
                     <BusinessPartners />
                 </div>
