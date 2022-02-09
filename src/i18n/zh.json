@@ -22,6 +22,9 @@
         "outdoor":"爱玩户外",
         "insurance":"保险"
     },
+    "business": {
+        "title" : "合作企业"
+    },
     "footer": {
         "detail" : "前端开发By程梓航"
     },

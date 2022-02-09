@@ -22,6 +22,9 @@
         "outdoor":"Outdoor",
         "insurance":"Insurance"
     },
+    "business": {
+        "title" : "Cooperate Companies"
+    },
     "footer": {
         "detail" : "Developed By Zihang Cheng"
     },

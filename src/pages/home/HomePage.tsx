@@ -14,6 +14,7 @@ import sideImage2 from '../../assets/images/../../assets/images/sider_2019_02-04
 import sideImage3 from '../../assets/images/sider_2019_02-04-2.png';
 import styles from './HomePage.module.css'
 import axios from 'axios';
+import { withTranslation } from 'react-i18next';
 
 interface State {
     loading: boolean;
@@ -21,7 +22,7 @@ interface State {
     productList: any[];
 }
 
-export class HomePage extends React.Component<any, State> {
+class HomePageComponent extends React.Component<any, State> {
 
     constructor(props) {
         super(props);
@@ -48,10 +49,12 @@ export class HomePage extends React.Component<any, State> {
             })
         }  
     }
-    
+
     render() {
 
         const { productList, loading, error } = this.state;
+
+        const { t } = this.props
 
         if (loading) {
             return (
@@ -87,7 +90,7 @@ export class HomePage extends React.Component<any, State> {
                     <ProductCollection
                         title={
                             <Typography.Title level={3} type="warning">
-                                爆款推荐
+                                {t("home_page.hot_recommended")}
                             </Typography.Title>
                         }
                         sideImage={sideImage}
@@ -96,7 +99,7 @@ export class HomePage extends React.Component<any, State> {
                     <ProductCollection
                         title={
                             <Typography.Title level={3} type="danger">
-                                新品上市
+                                {t("home_page.new_arrival")}
                             </Typography.Title>
                         }
                         sideImage={sideImage2}
@@ -105,7 +108,7 @@ export class HomePage extends React.Component<any, State> {
                     <ProductCollection
                         title={
                             <Typography.Title level={3} type="success">
-                                国内游推荐
+                                {t("home_page.domestic_travel")}
                             </Typography.Title>
                         }
                         sideImage={sideImage3}
@@ -118,3 +121,5 @@ export class HomePage extends React.Component<any, State> {
         )
     }
 }
+
+export const HomePage = withTranslation()(HomePageComponent)

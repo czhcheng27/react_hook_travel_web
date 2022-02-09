@@ -2,7 +2,7 @@ import React from "react";
 import { useLocation, useParams } from "react-router-dom";
 
 
-export const DetaiPage: React.FC = () => {
+export const DetailPage: React.FC = () => {
     let location = useLocation()
     let params = useParams()
     // console.log(location);
