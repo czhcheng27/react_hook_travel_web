@@ -8,53 +8,53 @@ import {
     ProductCollection,
     BusinessPartners,
 } from '../../components'
+import axios from 'axios';
+import { WithTranslation, withTranslation } from 'react-i18next';
+import { connect } from 'react-redux';
 
 import sideImage from '../../assets/images/sider_2019_12-09.png';
 import sideImage2 from '../../assets/images/../../assets/images/sider_2019_02-04.png';
 import sideImage3 from '../../assets/images/sider_2019_02-04-2.png';
 import styles from './HomePage.module.css'
-import axios from 'axios';
-import { withTranslation } from 'react-i18next';
+import {recommendProductStart, recommendProductSuccess, recommendProductFail} from '../../redux/actions'
+import { RootReducer, RootState } from '../../redux/store'
 
-interface State {
-    loading: boolean;
-    error: string | null;
-    productList: any[];
-}
 
-class HomePageComponent extends React.Component<any, State> {
+// interface State {
+//     loading: boolean;
+//     error: string | null;
+//     productList: any[];
+// }
 
-    constructor(props) {
-        super(props);
-        this.state = {
-            loading: true,
-            error: null,
-            productList: [],
-        };
-    }
+type PropsType = WithTranslation & RootState & RootReducer;
+
+class HomePageComponent extends React.Component<PropsType> {
+
+    // constructor(props) {
+    //     super(props);
+    //     this.state = {
+    //         loading: true,
+    //         error: null,
+    //         productList: [],
+    //     };
+    // }
 
     async componentDidMount() {
+        this.props.recommendProductStart()
         try {
             const { data } = await axios.get('http://123.56.149.216:8080/api/productCollections')
 
-        this.setState({ 
-            loading: false,
-            error: null,
-            productList: data
-         })
+        this.props.recommendProductSuccess(data)
         } catch (error: any) {
-            this.setState({
-                error: error.message,
-                loading: false
-            })
+            this.props.recommendProductFail(error.message)
         }  
     }
 
     render() {
 
-        const { productList, loading, error } = this.state;
-
         const { t } = this.props
+
+        const {loading, error, productList} = this.props.recommondProducts
 
         if (loading) {
             return (
@@ -122,4 +122,7 @@ class HomePageComponent extends React.Component<any, State> {
     }
 }
 
-export const HomePage = withTranslation()(HomePageComponent)
+export const HomePage = connect(
+    (state: RootState) => ({recommondProducts: state.recommondProducts}),
+    {recommendProductStart, recommendProductSuccess, recommendProductFail}
+)(withTranslation()(HomePageComponent))

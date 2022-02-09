@@ -8,13 +8,13 @@ import { useNavigate } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import { useSelector } from '../../redux/hooks';
 import { useDispatch } from 'react-redux';
-import { changeLanguageActionCreator } from '../../redux/language/languageAction';
 import { useTranslation } from 'react-i18next';
+import { changeLanguage } from '../../redux/actions';
 
 export const Header: React.FC = () => {
 
-    const language = useSelector((state) => state.language)
-    const languageList = useSelector(state => state.languageList)
+    const language = useSelector(state => state.changeLanguage.language)
+    const languageList = useSelector(state => state.changeLanguage.languageList)
 
     const dispatch = useDispatch()
 
@@ -26,7 +26,7 @@ export const Header: React.FC = () => {
 
     const menuClickHandler = (e) => {
         console.log(e);
-        dispatch(changeLanguageActionCreator(e.key));
+        dispatch(changeLanguage(e.key));
     }
 
     return (
