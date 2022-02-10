@@ -14,9 +14,9 @@ import { connect } from 'react-redux';
 import sideImage from '../../assets/images/sider_2019_12-09.png';
 import sideImage2 from '../../assets/images/../../assets/images/sider_2019_02-04.png';
 import sideImage3 from '../../assets/images/sider_2019_02-04-2.png';
-import styles from './HomePage.module.css'
 import { giveMeData } from '../../redux/actions'
 import { RootReducer, RootState } from '../../redux/store'
+import { MainLayout } from '../../layouts/mainLayout';
 
 
 // interface State {
@@ -30,11 +30,11 @@ type PropsType = WithTranslation & RootState & RootReducer & fcns;
 type fcns = {
     giveMeData: any,
     language: any,
-    changeLanguage:any
+    changeLanguage: any
 
 }
 
-class HomePageComponent extends React.Component<any,PropsType> {
+class HomePageComponent extends React.Component<any, PropsType> {
 
     // constructor(props) {
     //     super(props);
@@ -46,82 +46,78 @@ class HomePageComponent extends React.Component<any,PropsType> {
     // }
 
     componentDidMount() {
-        this.props.giveMeData() 
+        this.props.giveMeData()
     }
 
     render() {
 
         const { t } = this.props
 
-        const {loading, error, productList} = this.props.recommondProducts
+        const { loading, error, productList } = this.props.recommondProducts
 
         if (loading) {
             return (
-              <Spin
-                size="large"
-                style={{
-                  marginTop: 200,
-                  marginBottom: 200,
-                  marginLeft: "auto",
-                  marginRight: "auto",
-                  width: "100%",
-                  height: '100%'
-                }}
-              />
+                <Spin
+                    size="large"
+                    style={{
+                        marginTop: 200,
+                        marginBottom: 200,
+                        marginLeft: "auto",
+                        marginRight: "auto",
+                        width: "100%",
+                        height: '100%'
+                    }}
+                />
             );
-          }
+        }
 
-        if(error){
+        if (error) {
             return <div>网站出错：{error}</div>
         }
         return (
-            <div>
-                <Header />
-                <div className={styles['page-content']}>
-                    <Row style={{ marginTop: 20 }}>
-                        <Col span={6}>
-                            <SideMenu />
-                        </Col>
-                        <Col span={18}>
-                            <Carousel />
-                        </Col>
-                    </Row>
-                    <ProductCollection
-                        title={
-                            <Typography.Title level={3} type="warning">
-                                {t("home_page.hot_recommended")}
-                            </Typography.Title>
-                        }
-                        sideImage={sideImage}
-                        products={productList[0].touristRoutes}
-                    />
-                    <ProductCollection
-                        title={
-                            <Typography.Title level={3} type="danger">
-                                {t("home_page.new_arrival")}
-                            </Typography.Title>
-                        }
-                        sideImage={sideImage2}
-                        products={productList[1].touristRoutes}
-                    />
-                    <ProductCollection
-                        title={
-                            <Typography.Title level={3} type="success">
-                                {t("home_page.domestic_travel")}
-                            </Typography.Title>
-                        }
-                        sideImage={sideImage3}
-                        products={productList[2].touristRoutes}
-                    />
-                    <BusinessPartners />
-                </div>
-                <Footer />
-            </div>
+            <MainLayout>
+                <Row style={{ marginTop: 20 }}>
+                    <Col span={6}>
+                        <SideMenu />
+                    </Col>
+                    <Col span={18}>
+                        <Carousel />
+                    </Col>
+                </Row>
+                <ProductCollection
+                    title={
+                        <Typography.Title level={3} type="warning">
+                            {t("home_page.hot_recommended")}
+                        </Typography.Title>
+                    }
+                    sideImage={sideImage}
+                    products={productList[0].touristRoutes}
+                />
+                <ProductCollection
+                    title={
+                        <Typography.Title level={3} type="danger">
+                            {t("home_page.new_arrival")}
+                        </Typography.Title>
+                    }
+                    sideImage={sideImage2}
+                    products={productList[1].touristRoutes}
+                />
+                <ProductCollection
+                    title={
+                        <Typography.Title level={3} type="success">
+                            {t("home_page.domestic_travel")}
+                        </Typography.Title>
+                    }
+                    sideImage={sideImage3}
+                    products={productList[2].touristRoutes}
+                />
+                <BusinessPartners />
+            </MainLayout>
         )
     }
 }
 
 export const HomePage = connect(
-    (state: RootState) => ({recommondProducts: state.recommondProducts}),
-    {giveMeData}
+    (state: RootState) => ({ recommondProducts: state.recommondProducts }),
+    { giveMeData }
 )(withTranslation()(HomePageComponent))
