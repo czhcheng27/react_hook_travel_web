@@ -1,4 +1,4 @@
-import { combineReducers } from 'redux'
+import { combineReducers } from '@reduxjs/toolkit'
 import i18n from "i18next";
 import {
     CHANGE_LANGUAGE,
@@ -6,6 +6,7 @@ import {
     RECOMMEND_PRODUCTS_SUCCESS, // 推荐信息api调用成功
     RECOMMEND_PRODUCTS_FAIL, // 推荐信息api调用失败
 } from "./actions";
+import { productDetailSlice } from './slice';
 
 interface LanguageState {
     language: 'en' | 'zh';
@@ -61,7 +62,8 @@ function recommondProducts(state = initrecommondProducts, action) {
 
 export default combineReducers({
     changeLanguage,
-    recommondProducts
+    recommondProducts,
+    productDetail: productDetailSlice.reducer
 })
 
 // export default changeLanguage

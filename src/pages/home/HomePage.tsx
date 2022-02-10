@@ -8,7 +8,6 @@ import {
     ProductCollection,
     BusinessPartners,
 } from '../../components'
-import axios from 'axios';
 import { WithTranslation, withTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
 
@@ -26,9 +25,16 @@ import { RootReducer, RootState } from '../../redux/store'
 //     productList: any[];
 // }
 
-type PropsType = WithTranslation & RootState & RootReducer;
+type PropsType = WithTranslation & RootState & RootReducer & fcns;
 
-class HomePageComponent extends React.Component<PropsType> {
+type fcns = {
+    giveMeData: any,
+    language: any,
+    changeLanguage:any
+
+}
+
+class HomePageComponent extends React.Component<any,PropsType> {
 
     // constructor(props) {
     //     super(props);
