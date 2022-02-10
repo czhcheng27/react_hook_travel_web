@@ -7,7 +7,7 @@ import { DatePicker } from "antd";
 import styles from "./DetailPage.module.css";
 import { commentMockData } from "./mockup";
 import { useDispatch } from "react-redux";
-import { getProductDetail } from "../../redux/slice";
+import { getProductDetail } from "../../redux/slice/productDetailSlice";
 import { useSelector } from "../../redux/hooks";
 
 const { RangePicker } = DatePicker;

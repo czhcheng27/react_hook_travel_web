@@ -62,7 +62,14 @@ export const Header: React.FC = () => {
                     <Typography.Title level={3} className={styles.title} >{t("header.title")}</Typography.Title>
                 </Link>
 
-                <Input.Search className={styles['search-input']} placeholder='请输入旅游目的地，主题或关键字' />
+                <Input.Search
+                    className={styles['search-input']}
+                    placeholder='请输入旅游目的地，主题或关键字'
+                    onSearch={(keywords) => {
+                        navigate('/search/' + keywords)
+                        // console.log(keywords);
+                    }}
+                />
             </Layout.Header>
 
             <Menu mode={"horizontal"} className={styles["main-menu"]}>

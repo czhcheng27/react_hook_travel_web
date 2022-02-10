@@ -6,7 +6,8 @@ import {
     RECOMMEND_PRODUCTS_SUCCESS, // 推荐信息api调用成功
     RECOMMEND_PRODUCTS_FAIL, // 推荐信息api调用失败
 } from "./actions";
-import { productDetailSlice } from './slice';
+import { productDetailSlice } from './slice/productDetailSlice';
+import { productSearchSlice } from './slice/productSearchSlice';
 
 interface LanguageState {
     language: 'en' | 'zh';
@@ -63,7 +64,8 @@ function recommondProducts(state = initrecommondProducts, action) {
 export default combineReducers({
     changeLanguage,
     recommondProducts,
-    productDetail: productDetailSlice.reducer
+    productDetail: productDetailSlice.reducer,
+    searchProduct: productSearchSlice.reducer
 })
 
 // export default changeLanguage
