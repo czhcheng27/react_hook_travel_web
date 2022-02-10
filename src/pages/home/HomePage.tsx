@@ -16,7 +16,7 @@ import sideImage from '../../assets/images/sider_2019_12-09.png';
 import sideImage2 from '../../assets/images/../../assets/images/sider_2019_02-04.png';
 import sideImage3 from '../../assets/images/sider_2019_02-04-2.png';
 import styles from './HomePage.module.css'
-import {recommendProductStart, recommendProductSuccess, recommendProductFail} from '../../redux/actions'
+import { giveMeData } from '../../redux/actions'
 import { RootReducer, RootState } from '../../redux/store'
 
 
@@ -39,15 +39,8 @@ class HomePageComponent extends React.Component<PropsType> {
     //     };
     // }
 
-    async componentDidMount() {
-        this.props.recommendProductStart()
-        try {
-            const { data } = await axios.get('http://123.56.149.216:8080/api/productCollections')
-
-        this.props.recommendProductSuccess(data)
-        } catch (error: any) {
-            this.props.recommendProductFail(error.message)
-        }  
+    componentDidMount() {
+        this.props.giveMeData() 
     }
 
     render() {
@@ -124,5 +117,5 @@ class HomePageComponent extends React.Component<PropsType> {
 
 export const HomePage = connect(
     (state: RootState) => ({recommondProducts: state.recommondProducts}),
-    {recommendProductStart, recommendProductSuccess, recommendProductFail}
+    {giveMeData}
 )(withTranslation()(HomePageComponent))
