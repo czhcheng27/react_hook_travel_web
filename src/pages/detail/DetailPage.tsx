@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
-import { Spin, Row, Col, Divider, Typography } from "antd";
-import { Header, Footer, ProductIntro, ProductComments } from "../../components";
+import { Spin, Row, Col, Divider, Typography, Anchor, Menu } from "antd";
+import { Header, Footer, ProductIntro, ProductComments,  } from "../../components";
 import { DatePicker } from "antd";
 
 import styles from "./DetailPage.module.css";
@@ -77,7 +77,22 @@ export const DetailPage: React.FC = () => {
                     </Row>
                 </div>
                 {/* 锚点菜单 */}
-                <div className={styles["product-detail-anchor"]}></div>
+                <Anchor className={styles["product-detail-anchor"]}>
+                    <Menu mode="horizontal">
+                        <Menu.Item key="1">
+                            <Anchor.Link href="#feature" title="产品特色"></Anchor.Link>
+                        </Menu.Item>
+                        <Menu.Item key="3">
+                            <Anchor.Link href="#fees" title="费用"></Anchor.Link>
+                        </Menu.Item>
+                        <Menu.Item key="4">
+                            <Anchor.Link href="#notes" title="预订须知"></Anchor.Link>
+                        </Menu.Item>
+                        <Menu.Item key="5">
+                            <Anchor.Link href="#comments" title="用户评价"></Anchor.Link>
+                        </Menu.Item>
+                    </Menu>
+                </Anchor>
                 {/* 产品特色 */}
                 <div id="feature" className={styles["product-detail-container"]}>
                     <Divider>

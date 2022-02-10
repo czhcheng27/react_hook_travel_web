@@ -16,7 +16,7 @@ export const recommendProductFail = (error) => ({ type: RECOMMEND_PRODUCTS_FAIL,
 // HomePage中请求数据的异步函数
 export const giveMeData = () => {
     return async dispatch => {
-        dispatch(recommendProductStart)
+        dispatch(recommendProductStart())
         try {
             const { data } = await axios.get('http://123.56.149.216:8080/api/productCollections')
 
