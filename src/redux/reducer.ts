@@ -8,6 +8,7 @@ import {
 } from "./actions";
 import { productDetailSlice } from './slice/productDetailSlice';
 import { productSearchSlice } from './slice/productSearchSlice';
+import { userSlice } from './slice/userSlice';
 
 interface LanguageState {
     language: 'en' | 'zh';
@@ -65,7 +66,8 @@ export default combineReducers({
     changeLanguage,
     recommondProducts,
     productDetail: productDetailSlice.reducer,
-    searchProduct: productSearchSlice.reducer
+    searchProduct: productSearchSlice.reducer,
+    signIn: userSlice.reducer,
 })
 
 // export default changeLanguage
