@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { useParams } from "react-router-dom";
-import { Spin, Row, Col, Divider, Typography, Anchor, Menu } from "antd";
-import { Header, Footer, ProductIntro, ProductComments, } from "../../components";
+import { Spin, Row, Col, Divider, Typography, Anchor, Menu, Button } from "antd";
+import { ProductIntro, ProductComments, } from "../../components";
 import { DatePicker } from "antd";
 
 import styles from "./DetailPage.module.css";
@@ -10,6 +10,8 @@ import { useDispatch } from "react-redux";
 import { getProductDetail } from "../../redux/slice/productDetailSlice";
 import { useSelector } from "../../redux/hooks";
 import { MainLayout } from "../../layouts/mainLayout";
+import { addShoppingCartItem } from "../../redux/slice/shoppingCartSlice";
+import { ShoppingCartOutlined } from "@ant-design/icons";
 
 const { RangePicker } = DatePicker;
 
@@ -22,6 +24,9 @@ export const DetailPage: React.FC = () => {
     const loading = useSelector((state) => state.productDetail.loading);
     const error = useSelector((state) => state.productDetail.error);
     const product = useSelector((state) => state.productDetail.data);
+
+    const jwt = useSelector(s => s.signIn.token)
+    const shoppingCartLoading = useSelector(s => s.shoppingCart.loading)
 
     const dispatch = useDispatch()
 
@@ -43,7 +48,7 @@ export const DetailPage: React.FC = () => {
         );
     }
     if (error) {
-        return <div>网站出错：{error}</div>;
+        return <div>网站出错: {error}</div>;
     }
 
     return (
@@ -66,6 +71,20 @@ export const DetailPage: React.FC = () => {
                     </Col>
                     {/* 日期选择 */}
                     <Col span={11}>
+                        <Button
+                            style={{ marginTop: 50, marginBottom: 30, display: "block" }}
+                            type="primary"
+                            danger
+                            loading={shoppingCartLoading}
+                            onClick={() => {
+                                dispatch(
+                                    addShoppingCartItem({ jwt, touristRouteId: product.id })
+                                );
+                            }}
+                        >
+                            <ShoppingCartOutlined />
+                            放入购物车
+                        </Button>
                         <RangePicker open style={{ marginTop: 20 }} />
                     </Col>
                 </Row>
