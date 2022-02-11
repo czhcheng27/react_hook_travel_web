@@ -1,8 +1,7 @@
 import React, { useEffect } from "react";
-import { Form, Input, Button, Checkbox } from 'antd';
+import { Form, Input, Button, Checkbox, message } from 'antd';
 
 import styles from './SignInForm.module.css'
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { useSelector } from "../../redux/hooks";
@@ -35,6 +34,10 @@ export const SignInForm: React.FC = () => {
         console.log('Failed:', errorInfo);
     };
 
+    if (error) {
+        alert(error)
+    }
+
     return (
         <Form
             className={styles["signin-form"]}
@@ -60,10 +63,6 @@ export const SignInForm: React.FC = () => {
                 rules={[{ required: true, message: 'Please input your password!' }]}
             >
                 <Input.Password />
-            </Form.Item>
-
-            <Form.Item name="remember" valuePropName="checked" wrapperCol={{ offset: 8, span: 16 }}>
-                <Checkbox>Remember me</Checkbox>
             </Form.Item>
 
             <Form.Item wrapperCol={{ offset: 8, span: 16 }}>

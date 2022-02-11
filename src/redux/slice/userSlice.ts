@@ -1,4 +1,5 @@
 import { createSlice, PayloadAction, createAsyncThunk } from "@reduxjs/toolkit";
+import { message } from "antd";
 import axios from "axios";
 
 interface UserState {
@@ -55,6 +56,7 @@ export const userSlice = createSlice({
             //   const ddd = action.payload;
             state.loading = false;
             state.error = action.payload;
+            message.error('用户名与密码不匹配')
         },
     }
 });

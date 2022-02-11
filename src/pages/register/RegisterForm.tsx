@@ -1,5 +1,5 @@
 import React from "react";
-import { Form, Input, Button, Checkbox } from 'antd';
+import { Form, Input, Button, Checkbox, message } from 'antd';
 
 import styles from './RegisterForm.module.css'
 import axios from "axios";
@@ -19,7 +19,8 @@ export const RegisterForm: React.FC = () => {
             })
             navigate('/signin', { replace: true })
         } catch (error) {
-            alert("注册失败!");
+            message.error("用户名已注册")
+            // alert("用户名已注册");
         }
     };
 
