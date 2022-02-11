@@ -48,7 +48,7 @@ export const Header: React.FC = () => {
             content: '您确定退出吗？',
             onOk: () => {
                 dispatch(userSlice.actions.logOut())
-                navigate('/', {replace: true})
+                navigate('/', { replace: true })
             }
         })
     }
@@ -81,7 +81,7 @@ export const Header: React.FC = () => {
                                 {t("header.welcome")}
                                 <Typography.Text strong>{username}</Typography.Text>
                             </span>
-                            <Button>{t("header.shoppingCart")}</Button>
+                            <Button onClick={() => navigate('/shoppingcart')}>{t("header.shoppingCart")}</Button>
                             <Button onClick={onLogout}>{t("header.signOut")}</Button>
                         </Button.Group>
                         : <Button.Group className={styles["button-group"]}>
