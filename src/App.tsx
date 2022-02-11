@@ -1,10 +1,23 @@
+import { useEffect } from 'react';
+import { useDispatch } from 'react-redux';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import styles from './App.module.css'
 import { DetailPage, HomePage, RegisterPage, SearchPage, ShoppingCartPage, SignInPage } from "./pages";
 import { useSelector } from './redux/hooks';
+import { getShoppingCart } from './redux/slice/shoppingCartSlice';
 
 function App() {
   const jwt = useSelector(s => s.signIn.token)
+
+  const dispatch = useDispatch()
+
+  // app启动时购物车数据加载就完成了
+  useEffect(() => {
+    if(jwt){
+      dispatch(getShoppingCart(jwt))
+    }
+  }, [jwt])
+  
   return (
     <div className={styles.App}>
       <BrowserRouter>
