@@ -53,6 +53,13 @@
     display: block;
 }
 
+.button-group-username {
+    float: right;
+    margin-right: 10px;
+    position: relative;
+    top: -3px;
+}
+
 .button-group {
     float: right;
     margin-top: 4px;

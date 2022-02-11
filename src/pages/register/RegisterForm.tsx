@@ -36,10 +36,10 @@ export const RegisterForm: React.FC = () => {
     ];
 
     const passwordRequire = [
-        { required: true, whitespace: true, message: '用户名必须输入' },
-        { min: 4, message: '用户名至少4位' },
-        { max: 12, message: '用户名最多12位' },
-        { pattern: /^[a-zA-Z0-9_]+$/, message: '用户名必须是英文、数字或下划线组成' },
+        { required: true, whitespace: true, message: '密码必须输入' },
+        { min: 4, message: '密码至少4位' },
+        { max: 12, message: '密码最多12位' },
+        { pattern: /^[a-zA-Z0-9_]+$/, message: '密码必须是英文、数字或下划线组成' },
     ];
 
     const validatePsw = ({ getFieldValue }) => {
@@ -84,16 +84,11 @@ export const RegisterForm: React.FC = () => {
             <Form.Item
                 label="Confirm Password"
                 name="confirm"
-                // dependencies={["password"]}
-                validateTrigger="onBlur"
-                // hasFeedback
-                rules={[validatePsw]}
+                hasFeedback
+                // validateTrigger="onBlur"
+                rules={[validatePsw, { required: true, whitespace: true, message: '确认密码必须输入' }]}
             >
                 <Input.Password />
-            </Form.Item>
-
-            <Form.Item name="remember" valuePropName="checked" wrapperCol={{ offset: 8, span: 16 }}>
-                <Checkbox>Remember me</Checkbox>
             </Form.Item>
 
             <Form.Item wrapperCol={{ offset: 8, span: 16 }}>

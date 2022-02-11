@@ -4,7 +4,7 @@ import axios from "axios";
 interface UserState {
     loading: boolean;
     error: string | null;
-    token: string | null;
+    token: any;
 }
 
 const initialState: UserState = {
@@ -35,7 +35,11 @@ export const userSlice = createSlice({
     name: "user",
     initialState,
     reducers: {
-
+        logOut: (state) => {
+            state.token = null;
+            state.error = null;
+            state.loading = false;
+        },
     },
     extraReducers: {
         [signIn.pending.type]: (state) => {

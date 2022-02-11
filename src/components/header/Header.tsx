@@ -1,5 +1,5 @@
-import React from 'react'
-import { Layout, Typography, Input, Menu, Dropdown, Button } from 'antd'
+import React, { useEffect, useState } from 'react'
+import { Layout, Typography, Input, Menu, Dropdown, Button, Modal } from 'antd'
 
 import styles from './Header.module.css'
 import logo from '../../assets/logo.svg'
@@ -10,23 +10,47 @@ import { useSelector } from '../../redux/hooks';
 import { useDispatch } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { changeLanguage } from '../../redux/actions';
+import jwtDecode from 'jwt-decode';
+import { userSlice } from '../../redux/slice/userSlice';
+
+interface JwtPayload {
+    username: any
+}
 
 export const Header: React.FC = () => {
 
     const language = useSelector(state => state.changeLanguage.language)
     const languageList = useSelector(state => state.changeLanguage.languageList)
+    const jwt = useSelector(s => s.signIn.token)
+
+    const [username, setUsername] = useState()
 
     const dispatch = useDispatch()
 
     const { t } = useTranslation()
 
     const navigate = useNavigate()
-    // const params = useParams()
-    // const location = useLocation()
+
+    useEffect(() => {
+        if (jwt) {
+            const token = jwtDecode<JwtPayload>(jwt)
+            setUsername(token.username)
+        }
+    }, [jwt])
 
     const menuClickHandler = (e) => {
         console.log(e);
         dispatch(changeLanguage(e.key));
+    }
+
+    const onLogout = () => {
+        Modal.confirm({
+            content: '您确定退出吗？',
+            onOk: () => {
+                dispatch(userSlice.actions.logOut())
+                navigate('/', {replace: true})
+            }
+        })
     }
 
     return (
@@ -50,10 +74,21 @@ export const Header: React.FC = () => {
                     {language === 'en' ? 'English' : '中文'}
 
                 </Dropdown.Button>
-                <Button.Group className={styles["button-group"]}>
-                    <Button onClick={() => navigate('/register')} >{t("header.register")}</Button>
-                    <Button onClick={() => navigate('/signin')} >{t("header.signin")}</Button>
-                </Button.Group>
+                {
+                    jwt ?
+                        <Button.Group className={styles["button-group"]}>
+                            <span className={styles['button-group-username']}>
+                                {t("header.welcome")}
+                                <Typography.Text strong>{username}</Typography.Text>
+                            </span>
+                            <Button>{t("header.shoppingCart")}</Button>
+                            <Button onClick={onLogout}>{t("header.signOut")}</Button>
+                        </Button.Group>
+                        : <Button.Group className={styles["button-group"]}>
+                            <Button onClick={() => navigate('/register')} >{t("header.register")}</Button>
+                            <Button onClick={() => navigate('/signin')} >{t("header.signin")}</Button>
+                        </Button.Group>
+                }
             </div>
 
             <Layout.Header className={styles['main-header']}>
