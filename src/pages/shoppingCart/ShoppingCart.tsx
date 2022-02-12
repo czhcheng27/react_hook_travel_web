@@ -1,16 +1,18 @@
 import { Affix, Col, Row } from "antd";
 import React from "react";
 import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
 import { PaymentCard, ProductList } from "../../components";
 import { MainLayout } from "../../layouts/mainLayout";
 import { useSelector } from "../../redux/hooks";
-import { clearShoppingCartItem } from "../../redux/slice/shoppingCartSlice";
+import { checkout, clearShoppingCartItem } from "../../redux/slice/shoppingCartSlice";
 
 import styles from "./ShoppingCart.module.css";
 
 export const ShoppingCartPage: React.FC = (props) => {
 
 	const dispatch = useDispatch()
+	const navigate = useNavigate()
 
 	const loading = useSelector(s => s.shoppingCart.loading)
 	const shoppingCartItems = useSelector(s => s.shoppingCart.items)
@@ -46,7 +48,11 @@ export const ShoppingCartPage: React.FC = (props) => {
 									}))
 								}}
 								onCheckout={() => {
-
+									if(shoppingCartItems.length <= 0){
+										return
+									}
+									dispatch(checkout(jwt))
+									navigate('/placeorder')
 								}}
 
 							/>

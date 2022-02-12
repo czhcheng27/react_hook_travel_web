@@ -6,6 +6,7 @@ import {
     RECOMMEND_PRODUCTS_SUCCESS, // 推荐信息api调用成功
     RECOMMEND_PRODUCTS_FAIL, // 推荐信息api调用失败
 } from "./actions";
+import { orderSlice } from './slice/orderSlice';
 import { productDetailSlice } from './slice/productDetailSlice';
 import { productSearchSlice } from './slice/productSearchSlice';
 import { shoppingCartSlice } from './slice/shoppingCartSlice';
@@ -69,7 +70,8 @@ export default combineReducers({
     productDetail: productDetailSlice.reducer,
     searchProduct: productSearchSlice.reducer,
     signIn: userSlice.reducer,
-    shoppingCart: shoppingCartSlice.reducer
+    shoppingCart: shoppingCartSlice.reducer,
+    order: orderSlice.reducer
 })
 
 // export default changeLanguage
