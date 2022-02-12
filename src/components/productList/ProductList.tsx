@@ -56,6 +56,8 @@ export const ProductList: React.FC<PropsType> = ({
   paging,
   onPageChange,
 }) => {
+  // console.log('ProductList组件收到的data', data);
+  // console.log('ProductList组件的listData', listData(data));
   const products = listData(data);
   return (
     <List

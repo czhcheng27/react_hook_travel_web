@@ -100,7 +100,9 @@ export const shoppingCartSlice = createSlice({
             state.loading = true;
         },
         [addShoppingCartItem.fulfilled.type]: (state, action) => {
-            state.items = action.payload;
+            // state.items = action.payload;
+            state.items = [...state.items, action.payload.slice(-1)[0]]
+            // console.log(typeof action.payload.slice(-1), action.payload.slice(-1)[0]);
             state.loading = false;
             state.error = null;
         },

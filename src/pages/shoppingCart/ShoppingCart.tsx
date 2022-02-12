@@ -18,6 +18,10 @@ export const ShoppingCartPage: React.FC = (props) => {
 	const shoppingCartItems = useSelector(s => s.shoppingCart.items)
 	const jwt = useSelector(s => s.signIn.token)
 
+	// console.log('shoppingCartItems', shoppingCartItems);
+
+	// console.log('ShoppingCart组件的data={shoppingCartItems.map(s => s.touristRoute)}', shoppingCartItems.map(s => s.touristRoute));
+
 	return (
 		<MainLayout>
 			<Row>
@@ -48,7 +52,7 @@ export const ShoppingCartPage: React.FC = (props) => {
 									}))
 								}}
 								onCheckout={() => {
-									if(shoppingCartItems.length <= 0){
+									if (shoppingCartItems.length <= 0) {
 										return
 									}
 									dispatch(checkout(jwt))
