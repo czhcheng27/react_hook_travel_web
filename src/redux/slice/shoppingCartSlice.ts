@@ -130,7 +130,7 @@ export const shoppingCartSlice = createSlice({
             state.loading = true;
           },
           [checkout.fulfilled.type]: (state, action) => {
-            state.items = [];
+            state.items = action.payload.orderItems
             state.loading = false;
             state.error = null;
           },
