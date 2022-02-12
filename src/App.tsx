@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import styles from './App.module.css'
-import { DetailPage, HomePage, RegisterPage, SearchPage, ShoppingCartPage, SignInPage } from "./pages";
+import { DetailPage, HomePage, PlaceOrder, RegisterPage, SearchPage, ShoppingCartPage, SignInPage } from "./pages";
 import { useSelector } from './redux/hooks';
 import { getShoppingCart } from './redux/slice/shoppingCartSlice';
 
@@ -31,6 +31,7 @@ function App() {
             <Route path='' element={<SearchPage />} />
           </Route>
           <Route path='/shoppingcart' element={ jwt !== null ? <ShoppingCartPage /> : <Navigate to='/signin'/>} />
+          <Route path='/placeorder' element={ jwt !== null ? <PlaceOrder /> : <Navigate to='/signin'/>} />
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>
       </BrowserRouter>
