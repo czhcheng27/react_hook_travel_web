@@ -61,7 +61,7 @@ export const PaymentCard: React.FC<PropsType> = ({
       item: "现价",
       amount: (
         <Title type="danger" level={2}>
-          ¥ {price}
+          ¥ {price.toFixed(2)}
         </Title>
       ),
     },

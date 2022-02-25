@@ -118,7 +118,7 @@ export const ProductList: React.FC<PropsType> = ({
                       style={{ fontSize: 20, fontWeight: 400 }}
                     >
                       {" "}
-                      ¥ {item.price}
+                      ¥ {item.price.toFixed(2)}
                     </Text>
                   </>
                 ) : (

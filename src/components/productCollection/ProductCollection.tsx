@@ -26,7 +26,7 @@ export const ProductCollection: React.FC<PropsType> = ({ title, sideImage, produ
                                 size="large"
                                 title={products[0].title}
                                 imageSrc={products[0].touristRoutePictures[0].url}
-                                price={products[0].price}
+                                price={products[0].price.toFixed(2)}
                             />
                         </Col>
                         <Col span={12}>
@@ -37,7 +37,7 @@ export const ProductCollection: React.FC<PropsType> = ({ title, sideImage, produ
                                         size="small"
                                         title={products[1].title}
                                         imageSrc={products[1].touristRoutePictures[0].url}
-                                        price={products[1].price}
+                                        price={products[1].price.toFixed(2)}
                                     />
                                 </Col>
                                 <Col span={12}>
@@ -46,7 +46,7 @@ export const ProductCollection: React.FC<PropsType> = ({ title, sideImage, produ
                                         size="small"
                                         title={products[2].title}
                                         imageSrc={products[2].touristRoutePictures[0].url}
-                                        price={products[2].price}
+                                        price={products[2].price.toFixed(2)}
                                     />
                                 </Col>
                             </Row>
@@ -57,7 +57,7 @@ export const ProductCollection: React.FC<PropsType> = ({ title, sideImage, produ
                                         size="small"
                                         title={products[3].title}
                                         imageSrc={products[3].touristRoutePictures[0].url}
-                                        price={products[3].price}
+                                        price={products[3].price.toFixed(2)}
                                     />
                                 </Col>
                                 <Col span={12}>
@@ -66,7 +66,7 @@ export const ProductCollection: React.FC<PropsType> = ({ title, sideImage, produ
                                         size="small"
                                         title={products[4].title}
                                         imageSrc={products[4].touristRoutePictures[0].url}
-                                        price={products[4].price}
+                                        price={products[4].price.toFixed(2)}
                                     />
                                 </Col>
                             </Row>
@@ -79,7 +79,7 @@ export const ProductCollection: React.FC<PropsType> = ({ title, sideImage, produ
                                 size="small"
                                 title={products[5].title}
                                 imageSrc={products[5].touristRoutePictures[0].url}
-                                price={products[5].price}
+                                price={products[5].price.toFixed(2)}
                             />
                         </Col>
                         <Col span={6}>
@@ -88,7 +88,7 @@ export const ProductCollection: React.FC<PropsType> = ({ title, sideImage, produ
                                 size="small"
                                 title={products[6].title}
                                 imageSrc={products[6].touristRoutePictures[0].url}
-                                price={products[6].price}
+                                price={products[6].price.toFixed(2)}
                             />
                         </Col>
                         <Col span={6}>
@@ -97,7 +97,7 @@ export const ProductCollection: React.FC<PropsType> = ({ title, sideImage, produ
                                 size="small"
                                 title={products[7].title}
                                 imageSrc={products[7].touristRoutePictures[0].url}
-                                price={products[7].price}
+                                price={products[7].price.toFixed(2)}
                             />
                         </Col>
                         <Col span={6}>
@@ -106,7 +106,7 @@ export const ProductCollection: React.FC<PropsType> = ({ title, sideImage, produ
                                 size="small"
                                 title={products[8].title}
                                 imageSrc={products[8].touristRoutePictures[0].url}
-                                price={products[8].price}
+                                price={products[8].price.toFixed(2)}
                             />
                         </Col>
                     </Row>

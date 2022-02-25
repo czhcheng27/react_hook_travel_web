@@ -1,4 +1,4 @@
-import { Affix, Col, Row } from "antd";
+import { Affix, Col, Modal, Row } from "antd";
 import React from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -46,10 +46,15 @@ export const ShoppingCartPage: React.FC = (props) => {
 										.reduce((a, b) => a + b, 0)
 								}
 								onShoppingCartClear={() => {
-									dispatch(clearShoppingCartItem({
-										jwt,
-										itemIds: shoppingCartItems.map(s => s.id)
-									}))
+									Modal.confirm({
+										content: '您确定清空吗？',
+										onOk: () => {
+											dispatch(clearShoppingCartItem({
+												jwt,
+												itemIds: shoppingCartItems.map(s => s.id)
+											}))
+										}
+									})
 								}}
 								onCheckout={() => {
 									if (shoppingCartItems.length <= 0) {
